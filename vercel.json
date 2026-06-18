@@ -1,0 +1,44 @@
+# 11+ Writing Practice — Vercel Deployment
+
+## Files in this folder
+- `index.html` — the full app (no build step needed)
+- `api/claude.js` — serverless proxy for the Anthropic API
+- `vercel.json` — Vercel config
+
+---
+
+## Deploy steps (10 minutes)
+
+### 1. GitHub
+1. Go to https://github.com/new → create a repo called `11plus-writing`
+2. Click **uploading an existing file**
+3. Upload ALL files keeping the folder structure:
+   ```
+   index.html
+   vercel.json
+   api/
+     claude.js
+   ```
+4. Click **Commit changes**
+
+### 2. Vercel
+1. Go to https://vercel.com/new
+2. Import your `11plus-writing` GitHub repo
+3. **Important:** under Framework Preset, select **Other**
+4. Leave everything else default → click **Deploy**
+
+### 3. Add API key
+1. Vercel dashboard → your project → **Settings** → **Environment Variables**
+2. Add: Name = `ANTHROPIC_API_KEY`, Value = `sk-ant-your-key-here`
+3. Click Save
+4. Go to **Deployments** → three dots on latest → **Redeploy**
+
+### 4. Use it
+You'll get a URL like `https://11plus-writing-xyz.vercel.app`
+Works on any phone. Add to home screen for an app-like experience.
+
+---
+
+## Troubleshooting
+- **API errors** — double-check the key in Environment Variables and redeploy
+- **Blank page** — check Vercel deployment logs for build errors
